@@ -20,12 +20,12 @@
 | userId      | integer   | foreign_key                |
 | title       | text      |                            |
 | body        | text      |                            |
-| tags        | string    |                            |
 | urlContent  | string    |                            |
-| type        | ENUM      | values:'text','image,'audio|
+| type        | string    |values:'image,'audio'       |
 | created_at  | date_time | not null                   |
 | updated_at  | date_time | not null                   |
 * user_id references users
+
 
 **Likes (join table)**
 | Column Name| Data Type | Details               |
@@ -46,10 +46,10 @@
 | followed_id  | integer   | not null, foreign_key |
 | created_at   | date_time | not null              |
 | updated_at   | date_time | not null              |
-* user_id references users
-* followers_id references users
+* user_id references users as
+* followers_id references users as...
 
-**Replies (join table)**
+**Comments (join table)**
 | Column Name| Data Type | Details               |
 |------------|-----------|-----------------------|
 | id         | integer   | not null, primary_key |
@@ -61,11 +61,10 @@
 * user_id references users 
 * post_id references posts 
 
-**tags (join table)**
+**tags **
 | Column Name  | Data Type | Details               |
 |--------------|-----------|-----------------------|
 | id           | integer   | not null, primary_key |
-| postId       | integer   | not null, foreign_key |
 | tagName      | string    |                       |
 | created_at   | date_time | not null              |
 | updated_at   | date_time | not null              |
@@ -74,6 +73,11 @@
 | Column Name  | Data Type | Details               |
 |--------------|-----------|-----------------------|
 | id           | integer   | not null, primary_key |
+| body         | text      |                       |
 | postId       | integer   | not null, foreign_key |
 | created_at   | date_time | not null              |
 | updated_at   | date_time | not null              |
+
+TAGSPOSTS JOIN TABLE
+POST ID 
+TAG ID
