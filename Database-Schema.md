@@ -31,8 +31,8 @@
 | Column Name| Data Type | Details               |
 |------------|-----------|-----------------------|
 | id         | integer   | not null, primary_key |
-| user_id    | integer   | not null, foreign_key |
-| post_id    | integer   | not null, foreign_key |
+| userId    | integer   | not null, foreign_key |
+| postId    | integer   | not null, foreign_key |
 | created_at | date_time | not null              |
 | updated_at | date_time | not null              |
 * user_id references users
@@ -42,8 +42,8 @@
 | Column Name  | Data Type | Details               |
 |--------------|-----------|-----------------------|
 | id           | integer   | not null, primary_key |
-| user_id      | integer   | not null, foreign_key |
-| followed_id  | integer   | not null, foreign_key |
+| userId      | integer   | not null, foreign_key |
+| followedId  | integer   | not null, foreign_key |
 | created_at   | date_time | not null              |
 | updated_at   | date_time | not null              |
 * user_id references users as
@@ -61,7 +61,7 @@
 * user_id references users 
 * post_id references posts 
 
-**tags **
+**Tags**
 | Column Name  | Data Type | Details               |
 |--------------|-----------|-----------------------|
 | id           | integer   | not null, primary_key |
@@ -75,9 +75,15 @@
 | id           | integer   | not null, primary_key |
 | body         | text      |                       |
 | postId       | integer   | not null, foreign_key |
+| type         | string    | values:'image,'audio' |
 | created_at   | date_time | not null              |
 | updated_at   | date_time | not null              |
 
-TAGSPOSTS JOIN TABLE
-POST ID 
-TAG ID
+**TagsPosts (join table)**
+| Column Name  | Data Type | Details               |
+|--------------|-----------|-----------------------|
+| id           | integer   | not null, primary_key |
+| postId       | integer   | not null, foreign_key |
+| tagId        | integer   | not null, foreign_key |
+| created_at   | date_time | not null              |
+| updated_at   | date_time | not null              |
